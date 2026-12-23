@@ -14,7 +14,7 @@
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-mark">囍</span><div><b>婚嫁择吉日</b><small>传统婚嫁择日</small></div></div>
-    <button class="text-btn" id="openAdvancedTop">规则与设置</button>
+    <div class="top-actions"><button class="text-btn" id="openDonateTop">赞赏作者</button><button class="text-btn" id="openAdvancedTop">规则与设置</button></div>
   </header>
 
   <main class="shell">
@@ -99,8 +99,23 @@
           <div id="allList" class="compact-list"></div>
         </section>
       </div>
+      <p class="donate-line">觉得有帮助？<button id="openDonateResult" class="text-btn">请作者喝杯茶 ›</button></p>
     </section>
   </main>
+
+  <!-- 打赏弹窗 -->
+  <div id="donateMask" class="donate-mask hidden">
+    <div class="donate-card" role="dialog" aria-modal="true" aria-label="赞赏作者">
+      <button id="closeDonate" class="donate-x" aria-label="关闭">×</button>
+      <h2>🍵 请作者喝杯茶</h2>
+      <p>工具免费使用，觉得有帮助可以随意打赏，金额随心。祝新人百年好合！</p>
+      <div class="donate-codes">
+        <figure><img src="img/donate-wechat.jpg" alt="微信收款码"><figcaption class="wx">微信</figcaption></figure>
+        <figure><img src="img/donate-alipay.jpg" alt="支付宝收款码"><figcaption class="ali">支付宝</figcaption></figure>
+      </div>
+      <small>手机上可长按二维码识别，或截图后在微信、支付宝「扫一扫」中从相册选择</small>
+    </div>
+  </div>
 
   <!-- 计算进度 -->
   <div id="loadingMask" class="loading-mask hidden" role="status" aria-live="polite">
@@ -155,5 +170,6 @@
   <script src="js/store.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/donate.js"></script>
 </body>
 </html>
