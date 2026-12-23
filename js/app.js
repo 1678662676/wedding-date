@@ -150,7 +150,7 @@
       : `最终得分：<b>${d.score}/${d.maxScore}</b>${d.maxScore?`，得分率 <b>${d.ratePct}%</b>，评为 <b>${d.label}</b>`:''}`;
     h+=`<div class="score-total">${totalText}</div>`;
     if(d.baiHu?.hasWarning)h+=`<div class="source-note">白虎位提示：${esc(d.baiHu.advice)}</div>`;
-    h+='<p class="source-note">历法值由本地 lunar.js 计算；规则结论按“规则与设置”中公开的口径生成。</p>';
+    h+='<p class="source-note">历法数据由内置万年历计算；各项规则的判断依据可在“规则与设置”中查看。</p>';
     $('detailBody').innerHTML=h;openSide('detail');
   }
   function recordHtml(r){
@@ -204,7 +204,7 @@
         const special=r.id==='badLunarDay'?`<p>忌日集合：<input data-baddays="1" value="${esc((cfg.badDays||V3Domain.DEFAULT_BAD_LUNAR_DAYS).join(','))}" style="width:180px"></p>`:'';
         const chant=r.chant?`<p><b>口诀 / 查表法：</b>${esc(r.chant)}</p>`:'';
         const boundary=r.boundary?`<p><b>使用边界：</b>${esc(r.boundary)}</p>`:'';
-        return `<div class="rule-row"><div class="rule-top"><label class="switch"><input data-rule="${r.id}" type="checkbox" ${cfg.enabled!==false?'checked':''}><i></i></label><div class="meta"><b>${esc(r.name)}</b><small>${esc(r.brief)}</small></div>${weight}</div><div class="rule-info"><details><summary>定义、算法与口诀</summary><p><b>定义：</b>${esc(r.definition||r.brief)}</p><p><b>怎么算：</b>${esc(r.formula||r.algorithm)}</p>${chant}<p><b>系统如何使用：</b>${esc(r.algorithm)}</p><p><b>数据来源：</b>${esc(r.source)}</p>${boundary}${special}</details></div></div>`;
+        return `<div class="rule-row"><div class="rule-top"><label class="switch"><input data-rule="${r.id}" type="checkbox" ${cfg.enabled!==false?'checked':''}><i></i></label><div class="meta"><b>${esc(r.name)}</b><small>${esc(r.brief)}</small></div>${weight}</div><div class="rule-info"><details><summary>定义、算法与口诀</summary><p><b>定义：</b>${esc(r.definition||r.brief)}</p><p><b>怎么算：</b>${esc(r.formula||r.algorithm)}</p>${chant}<p><b>本工具如何判断：</b>${esc(r.algorithm)}</p><p><b>数据来源：</b>${esc(r.source)}</p>${boundary}${special}</details></div></div>`;
       }).join('');
     };
     render(R.filters,'filterRuleList','filter');render(R.scores,'scoreRuleList','score');
@@ -256,7 +256,7 @@
 
   function exportResult(){
     if(!result?.selected.length)return;
-    let text='婚嫁择吉日 V3 测算结果\n'+'='.repeat(60)+'\n';
+    let text='婚嫁择吉日 测算结果\n'+'='.repeat(60)+'\n';
     text+=`区间：${config.range.start} 至 ${config.range.end}\n模式：${config.settings.profile}\n\n`;
     result.selected.forEach((d,i)=>{text+=`${i+1}. ${d.solar} 周${d.cal.weekday}｜农历${d.cal.lunarText}｜${d.label}｜${d.score}/${d.maxScore}分${d.ratePct!=null?'｜'+d.ratePct+'%':''}\n`;});
     const blob=new Blob([text],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`婚嫁择吉日_${config.range.start}_${config.range.end}.txt`;a.click();URL.revokeObjectURL(a.href);

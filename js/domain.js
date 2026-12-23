@@ -52,7 +52,7 @@ window.V3Domain = (() => {
     定:{ luck:'吉', summary:'稳定牢固，婚嫁可用。' },
     执:{ luck:'吉', summary:'坚守长久，婚嫁可用。' },
     破:{ luck:'凶', summary:'破损离散，婚嫁默认不选。' },
-    危:{ luck:'平', summary:'需谨慎，本系统按平位放行但不加分。' },
+    危:{ luck:'平', summary:'需谨慎，按平位放行但不加分。' },
     成:{ luck:'吉', summary:'成就圆满，婚嫁可用。' },
     收:{ luck:'凶', summary:'收敛束缚，婚嫁默认不选。' },
     开:{ luck:'吉', summary:'开启通达，婚嫁可用。' },

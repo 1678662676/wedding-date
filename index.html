@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <title>婚嫁择吉日 V3 · 纯离线版</title>
+  <title>婚嫁择吉日</title>
+  <meta name="description" content="填写新人生日，按传统择日规则逐日推算适合嫁娶的好日子，每个日期都可查看入选或排除的依据。">
+  <meta name="theme-color" content="#b9322b">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">囍</span><div><b>婚嫁择吉日</b><small>V3 · 纯离线</small></div></div>
+    <div class="brand"><span class="brand-mark">囍</span><div><b>婚嫁择吉日</b><small>传统婚嫁择日</small></div></div>
     <button class="text-btn" id="openAdvancedTop">规则与设置</button>
   </header>
 
@@ -17,9 +21,9 @@
     <!-- 快速开始：默认只做三件事 -->
     <section id="startView" class="view active">
       <div class="intro">
-        <span class="eyebrow">不用先研究规则</span>
+        <span class="eyebrow">三步选出好日子</span>
         <h1>填两个人的生日，<br>直接找出适合结婚的日子</h1>
-        <p>默认采用“平衡模式”，也会自动恢复你上次保存的设置。结果会说明每一天为什么入选、为什么被排除。</p>
+        <p>按传统择日规则逐日推算，每个日期都能查看入选或被排除的原因。</p>
       </div>
 
       <div class="quick-card">
@@ -124,7 +128,7 @@
         <label class="check-line"><input id="relaxElders" type="checkbox"> 放宽嫁娶周堂的“翁、姑”位</label>
         <div class="family-setting"><b>需要避冲的重要长辈生肖（可多选）</b><small>例如双方父母；不选则不检查长辈日冲</small><div id="familyZodiacChips" class="zodiac-chips"></div></div>
         <label class="check-line"><input id="preferWeekend" type="checkbox"> 综合条件同分时，周六和周日排在前面</label>
-        <p class="offline-note">纯离线版可以识别周末，但不内置每年的法定节假日调休和天气信息；可用“排除阳历日期”处理场地、工作和家人时间。</p>
+        <p class="offline-note">法定节假日调休和天气暂未纳入计算。如需避开场地、工作或家人不方便的日子，请填写在“排除阳历日期”中。</p>
       </details>
 
       <details class="setting-group"><summary>过滤规则 <span id="filterCount"></span></summary><div id="filterRuleList" class="rule-list"></div></details>
