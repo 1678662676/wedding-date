@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>婚嫁择吉日 V3 · 纯离线版</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">囍</span><div><b>婚嫁择吉日</b><small>V3 · 纯离线</small></div></div>
+    <button class="text-btn" id="openAdvancedTop">规则与设置</button>
+  </header>
+
+  <main class="shell">
+    <!-- 快速开始：默认只做三件事 -->
+    <section id="startView" class="view active">
+      <div class="intro">
+        <span class="eyebrow">不用先研究规则</span>
+        <h1>填两个人的生日，<br>直接找出适合结婚的日子</h1>
+        <p>默认采用“平衡模式”，也会自动恢复你上次保存的设置。结果会说明每一天为什么入选、为什么被排除。</p>
+      </div>
+
+      <div class="quick-card">
+        <div class="section-head"><span class="step-no">1</span><div><h2>新人生日</h2><p>用于生肖、利月、忌婚年和日冲判断</p></div></div>
+        <div class="field-grid two">
+          <label class="field"><span>男方阳历生日</span><input id="manBirth" type="date" autocomplete="bday"><small id="manZodiac">填写后自动识别生肖</small></label>
+          <label class="field"><span>女方阳历生日</span><input id="womanBirth" type="date" autocomplete="bday"><small id="womanZodiac">填写后自动识别生肖</small></label>
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-head"><span class="step-no">2</span><div><h2>想在哪段时间举办</h2><p>可点快捷范围，也可手动选择</p></div></div>
+        <div class="preset-row" role="group" aria-label="快捷日期范围">
+          <button data-months="3">未来 3 个月</button><button data-months="6">未来半年</button><button data-months="12" class="active">未来一年</button>
+        </div>
+        <div class="field-grid two">
+          <label class="field"><span>开始日期</span><input id="startDate" type="date"></label>
+          <label class="field"><span>结束日期</span><input id="endDate" type="date"></label>
+        </div>
+        <div id="formError" class="form-error" aria-live="polite"></div>
+
+        <button id="calculateBtn" class="primary-cta"><span>立即测算好日子</span><small id="calcHint">平衡模式 · 规则透明可追溯</small></button>
+        <button id="openAdvanced" class="advanced-link">高级设置：规则、排除日期、农历月份 <span>›</span></button>
+      </div>
+      <p class="disclaimer">本工具按公开展示的传统民俗规则计算，适合辅助筛选，不构成科学或人生决策依据。</p>
+    </section>
+
+    <!-- 结果 -->
+    <section id="resultView" class="view">
+      <div class="result-toolbar">
+        <button id="backToEdit" class="icon-btn">‹ <span>修改信息</span></button>
+        <div class="toolbar-actions"><button id="exportBtn" class="soft-btn">导出</button><button id="recalculateBtn" class="soft-btn accent">重新测算</button></div>
+      </div>
+
+      <div id="emptyResult" class="empty-result hidden">
+        <div class="empty-icon">暂无</div><h2>这个范围没有找到符合当前规则的日期</h2>
+        <p>可以切换为宽松模式，或扩大日期范围。</p>
+        <div><button id="useRelaxed" class="primary-small">切换为宽松模式并重算</button><button id="seeExclusions" class="soft-btn">查看排除原因</button><button id="emptyAdvanced" class="soft-btn">调整规则</button></div>
+      </div>
+
+      <div id="resultContent">
+        <section class="best-card" id="bestCard">
+          <div class="best-label">综合最推荐</div>
+          <div class="best-main">
+            <div><h2 id="bestDate">—</h2><p id="bestLunar">—</p></div>
+            <div id="bestGrade" class="grade-orb">—</div>
+          </div>
+          <div id="bestReasons" class="reason-chips"></div>
+          <div class="best-footer"><span id="bestScore">—</span><button id="bestDetail">查看完整推算 ›</button></div>
+        </section>
+
+        <section class="stats-row" id="statsRow"></section>
+
+        <nav class="result-tabs" aria-label="结果视图">
+          <button data-tab="recommend" class="active">推荐列表</button>
+          <button data-tab="calendar">月历</button>
+          <button data-tab="all">全部日期</button>
+        </nav>
+
+        <section id="tabRecommend" class="tab-panel active">
+          <div class="panel-title"><div><h2>推荐日期</h2><p>已按得分率、得分和日期排序</p></div><select id="levelFilter" aria-label="筛选等级"><option value="all">全部等级</option><option value="S">只看 S 级</option><option value="A">只看 A 级</option><option value="B">只看 B 级</option><option value="C">只看 C 级</option></select></div>
+          <div id="recommendList" class="date-list"></div>
+          <button id="showMore" class="show-more hidden">显示更多</button>
+        </section>
+
+        <section id="tabCalendar" class="tab-panel">
+          <div class="calendar-toolbar"><button id="prevMonth" aria-label="上个月">‹</button><select id="monthSelect" aria-label="选择月份"></select><button id="nextMonth" aria-label="下个月">›</button></div>
+          <div class="legend"><span><i class="s"></i>S</span><span><i class="a"></i>A</span><span><i class="b"></i>B</span><span><i class="c"></i>C</span><span><i class="x"></i>排除</span></div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </section>
+
+        <section id="tabAll" class="tab-panel">
+          <div class="panel-title"><div><h2>全部日期</h2><p>可查看每个日期通过或被排除的原因</p></div><select id="allFilter"><option value="all">全部</option><option value="selected">只看入选</option><option value="excluded">只看排除</option></select></div>
+          <div id="allList" class="compact-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- 计算进度 -->
+  <div id="loadingMask" class="loading-mask hidden" role="status" aria-live="polite">
+    <div class="loading-card"><div class="loader"><span></span></div><h2>正在逐日推算</h2><p id="loadingText">准备历法数据…</p><div class="progress"><i id="progressBar"></i></div><button id="cancelCalc" class="text-btn">取消</button></div>
+  </div>
+
+  <!-- 高级设置抽屉 -->
+  <div id="advancedMask" class="drawer-mask hidden"></div>
+  <aside id="advancedDrawer" class="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="高级设置" inert>
+    <div class="drawer-head"><div><h2>规则与高级设置</h2><p>普通使用保持默认即可</p></div><button id="closeAdvanced" aria-label="关闭">×</button></div>
+    <div class="drawer-body">
+      <h3>计算模式</h3>
+      <div class="profile-cards">
+        <button data-profile="balanced"><b>平衡</b><span>推荐默认，结果数量适中</span></button>
+        <button data-profile="strict"><b>严格</b><span>所有传统过滤规则都参与</span></button>
+        <button data-profile="relaxed"><b>宽松</b><span>只保留关键冲突和明确禁忌</span></button>
+      </div>
+
+      <div class="method-map"><b>择日判断顺序</b><ol><li>先排除明确不能用的日期</li><li>再看是否冲新人和重要长辈</li><li>再查利月、周堂、值神、建除、星宿</li><li>最后按分数排序，同分优先周末</li></ol></div>
+
+      <details class="setting-group" open><summary>个人限制</summary>
+        <div class="field-grid two compact"><label class="field"><span>农历起始月（0=不限）</span><input id="lunarMonthStart" type="number" min="0" max="12"></label><label class="field"><span>农历结束月（0=不限）</span><input id="lunarMonthEnd" type="number" min="0" max="12"></label></div>
+        <label class="field"><span>排除阳历日期（逗号分隔）</span><textarea id="excludedSolar" placeholder="2027-01-01, 2027-05-01"></textarea></label>
+        <label class="field"><span>排除农历日期编码（101=正月初一）</span><textarea id="excludedLunar" placeholder="101, 505, 815"></textarea></label>
+        <label class="check-line"><input id="relaxElders" type="checkbox"> 放宽嫁娶周堂的“翁、姑”位</label>
+        <div class="family-setting"><b>需要避冲的重要长辈生肖（可多选）</b><small>例如双方父母；不选则不检查长辈日冲</small><div id="familyZodiacChips" class="zodiac-chips"></div></div>
+        <label class="check-line"><input id="preferWeekend" type="checkbox"> 综合条件同分时，周六和周日排在前面</label>
+        <p class="offline-note">纯离线版可以识别周末，但不内置每年的法定节假日调休和天气信息；可用“排除阳历日期”处理场地、工作和家人时间。</p>
+      </details>
+
+      <details class="setting-group"><summary>过滤规则 <span id="filterCount"></span></summary><div id="filterRuleList" class="rule-list"></div></details>
+      <details class="setting-group"><summary>评分规则 <span id="scoreCount"></span></summary><div id="scoreRuleList" class="rule-list"></div></details>
+      <details class="setting-group"><summary>等级阈值</summary>
+        <div class="thresholds"><label>S级 ≥ <input id="gradeS" type="number" min="0" max="1" step="0.05"></label><label>A级 ≥ <input id="gradeA" type="number" min="0" max="1" step="0.05"></label><label>B级 ≥ <input id="gradeB" type="number" min="0" max="1" step="0.05"></label></div>
+      </details>
+    </div>
+    <div id="advancedError" class="drawer-error hidden" role="alert"></div>
+    <div class="drawer-foot"><button id="resetSettings" class="soft-btn">恢复默认</button><button id="saveAdvanced" class="primary-small">保存设置</button></div>
+  </aside>
+
+  <!-- 日期详情：桌面侧栏，手机底部弹层 -->
+  <div id="detailMask" class="drawer-mask hidden"></div>
+  <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="日期推算详情" inert>
+    <div id="detailHead" class="detail-head"><button id="closeDetail" aria-label="关闭">×</button><div id="detailStatus" class="detail-status"></div><h2 id="detailDate">—</h2><p id="detailLunar">—</p></div>
+    <div id="detailBody" class="detail-body"></div>
+  </aside>
+
+  <script src="js/lunar.js"></script>
+  <script src="js/domain.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

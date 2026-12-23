@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>V3 selftest</title><pre id="out">RUNNING</pre>
+<script src="js/lunar.js"></script><script src="js/domain.js"></script><script src="js/calendar.js"></script><script src="js/rules.js"></script><script src="js/store.js"></script><script src="js/engine.js"></script>
+<script>
+const lines=[];let failed=0;function test(name,fn){try{const v=fn();if(v===false)throw Error('returned false');lines.push('PASS '+name);}catch(e){failed++;lines.push('FAIL '+name+' :: '+e.message)}}
+test('globals',()=>!!(Solar&&Lunar&&LunarMonth&&V3Engine));
+test('calendar snapshot',()=>{const d=V3Calendar.snapshot('2026-03-18');if(d.error)throw Error(d.error);return d.tianShen&&d.xiu&&d.jianChu&&d.monthDays>=29&&d.dayYi});
+test('invalid date rejected',()=>V3Calendar.snapshot('2026-02-30').error);
+const cfg=V3Store.defaults();cfg.people.manBirth='2000-05-10';cfg.people.womanBirth='2000-02-14';cfg.range.start='2026-01-01';cfg.range.end='2026-12-31';
+let run;
+test('balanced full-year run',()=>{run=V3Engine.run(cfg);return run.days.length===365&&run.selected.length>0&&run.excludedCount>0});
+test('records complete',()=>{const d=run.days[0];return d.filterRecords.length===V3Rules.filters.length&&d.scoreRecords.length===V3Rules.scores.length});
+test('ranking sorted',()=>run.selected.every((d,i,a)=>i===0||(a[i-1].rate??-1)>=(d.rate??-1)));
+test('correct tian shen api',()=>{const d=run.days[10];return d.cal.tianShen===d.cal.tianShen&&['黄道','黑道'].includes(d.cal.tianShenType)});
+test('small luck month typo fixed',()=>V3Domain.SMALL_LUCK_MONTHS[0].months.join(',')==='1,7');
+test('strict profile runs',()=>{const x=JSON.parse(JSON.stringify(cfg));V3Store.applyProfile(x,'strict');const r=V3Engine.run(x);return r.days.length===365&&r.selected.length<=run.selected.length});
+test('disabled all scores safe',()=>{const x=JSON.parse(JSON.stringify(cfg));V3Rules.scores.forEach(r=>x.rules[r.id].enabled=false);const r=V3Engine.run(x);return r.context.maxScore===0&&r.selected.every(d=>d.level==='P')});
+document.getElementById('out').textContent=(failed?'FAILED '+failed:'ALL TESTS PASSED')+'\n'+lines.join('\n')+'\nSELECTED '+(run?run.selected.length:'?')+' EXCLUDED '+(run?run.excludedCount:'?');
+</script>
