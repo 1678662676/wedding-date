@@ -8,7 +8,9 @@ window.V3Domain = (() => {
   const MAN_TABOO_BRANCH = ['未','申','酉','戌','亥','子','丑','寅','卯','辰','巳','午'];
   const WOMAN_TABOO_BRANCH = ['卯','寅','丑','子','亥','戌','酉','申','未','午','巳','辰'];
 
-  // 女方大利月 / 小利月。V3 修正了旧版“小利月龙狗”误写为五月、十一月的问题。
+  // 女方大利月 / 小利月。
+  // 大利月：正七鸡兔，二八虎猴，三九蛇猪，四十龙狗，五十一牛羊，六腊鼠马。
+  // 小利月：鼠马正七月，蛇猪在二八，三九虎与猴，四十牛羊佳，龙狗五十一，鸡兔在六腊。
   const BIG_LUCK_MONTHS = [
     { months:[1,7], zodiacs:['鸡','兔'] },
     { months:[2,8], zodiacs:['虎','猴'] },
@@ -18,12 +20,12 @@ window.V3Domain = (() => {
     { months:[6,12], zodiacs:['鼠','马'] }
   ];
   const SMALL_LUCK_MONTHS = [
-    { months:[1,7], zodiacs:['龙','狗'] },
-    { months:[2,8], zodiacs:['牛','羊'] },
-    { months:[3,9], zodiacs:['鼠','马'] },
-    { months:[4,10], zodiacs:['鸡','兔'] },
-    { months:[5,11], zodiacs:['虎','猴'] },
-    { months:[6,12], zodiacs:['蛇','猪'] }
+    { months:[1,7], zodiacs:['鼠','马'] },
+    { months:[2,8], zodiacs:['蛇','猪'] },
+    { months:[3,9], zodiacs:['虎','猴'] },
+    { months:[4,10], zodiacs:['牛','羊'] },
+    { months:[5,11], zodiacs:['龙','狗'] },
+    { months:[6,12], zodiacs:['鸡','兔'] }
   ];
 
   const DEFAULT_BAD_LUNAR_DAYS = [1,3,7,13,14,15,23,27];

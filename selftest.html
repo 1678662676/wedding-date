@@ -11,7 +11,7 @@ test('balanced full-year run',()=>{run=V3Engine.run(cfg);return run.days.length=
 test('records complete',()=>{const d=run.days[0];return d.filterRecords.length===V3Rules.filters.length&&d.scoreRecords.length===V3Rules.scores.length});
 test('ranking sorted',()=>run.selected.every((d,i,a)=>i===0||(a[i-1].rate??-1)>=(d.rate??-1)));
 test('correct tian shen api',()=>{const d=run.days[10];return d.cal.tianShen===d.cal.tianShen&&['黄道','黑道'].includes(d.cal.tianShenType)});
-test('small luck month typo fixed',()=>V3Domain.SMALL_LUCK_MONTHS[0].months.join(',')==='1,7');
+test('small luck months match chant',()=>{const exp={'鼠':'1,7','马':'1,7','蛇':'2,8','猪':'2,8','虎':'3,9','猴':'3,9','牛':'4,10','羊':'4,10','龙':'5,11','狗':'5,11','鸡':'6,12','兔':'6,12'};return Object.entries(exp).every(([z,m])=>V3Domain.SMALL_LUCK_MONTHS.find(x=>x.zodiacs.includes(z)).months.join(',')===m)});
 test('strict profile runs',()=>{const x=JSON.parse(JSON.stringify(cfg));V3Store.applyProfile(x,'strict');const r=V3Engine.run(x);return r.days.length===365&&r.selected.length<=run.selected.length});
 test('disabled all scores safe',()=>{const x=JSON.parse(JSON.stringify(cfg));V3Rules.scores.forEach(r=>x.rules[r.id].enabled=false);const r=V3Engine.run(x);return r.context.maxScore===0&&r.selected.every(d=>d.level==='P')});
 document.getElementById('out').textContent=(failed?'FAILED '+failed:'ALL TESTS PASSED')+'\n'+lines.join('\n')+'\nSELECTED '+(run?run.selected.length:'?')+' EXCLUDED '+(run?run.excludedCount:'?');
